@@ -1,0 +1,46 @@
+.contact-label {
+    font-size: .6rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--primary-light);
+}
+
+.contact-input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px dashed rgba(156, 163, 168, 0.3);
+    border-radius: 0;
+    background: linear-gradient(to bottom, var(--border-from-color), var(--border-to-color));
+    color: var(--primary-dark);
+    font-size: .75rem;
+    line-height: 1.4;
+    transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.contact-input::placeholder {
+    color: rgba(217, 221, 226, 0.25);
+}
+
+.contact-input:hover {
+    box-shadow: var(--shadow-inset);
+}
+
+.contact-input:focus {
+    outline: none;
+    border-color: rgba(217, 221, 226, 0.6);
+    box-shadow: var(--shadow-inset-hover);
+}
+
+.contact-input-error {
+    border-color: rgba(252, 165, 165, 0.5);
+}
+
+.contact-error {
+    font-size: .65rem;
+    color: rgba(252, 165, 165, 0.8);
+}
+
+textarea.contact-input {
+    display: block;
+    resize: none;
+}

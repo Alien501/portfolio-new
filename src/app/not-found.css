@@ -1,0 +1,15 @@
+.lost-alien {
+    display: inline-block;
+    animation: lostDrift 7s ease-in-out infinite;
+}
+
+@keyframes lostDrift {
+    0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+    50% { transform: translate(14px, -16px) rotate(10deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lost-alien {
+        animation: none;
+    }
+}

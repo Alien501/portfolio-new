@@ -3,122 +3,136 @@
 import ShinyBorder from "@/components/shared/ShinyBorder";
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
-import { useMeasure } from "react-use";
+import './Experience.css';
+
+type Role = {
+    title: string,
+    tenure: string,
+    description: string,
+    current?: boolean
+}
 
 type ExperienceItem = {
     organisation: string,
     tenure: string,
-    role: string,
-    description: string
+    roles: Role[]
 }
 
 const experienceList: ExperienceItem[] = [
     {
         organisation: 'Assetplus',
-        tenure: '2025',
-        role: 'SDE Intern',
-        description: 'Enhancing the Assetplus mutual funds platform by actively developing with a tech stack of React, Node.js, Express, and Flutter.'
+        tenure: '2025 - Present',
+        roles: [
+            {
+                title: 'Software Development Engineer',
+                tenure: 'Jul 2026 - Present',
+                description: 'Building and shipping features across the Assetplus mutual funds platform, working end to end with React, Node.js, Express, and Flutter.',
+                current: true
+            },
+            {
+                title: 'SDE Intern',
+                tenure: '2025 - Jul 2026',
+                description: 'Enhanced the Assetplus mutual funds platform by actively developing with a tech stack of React, Node.js, Express, and Flutter.'
+            },
+        ]
     },
     {
         organisation: 'Firstsource',
         tenure: '2025',
-        role: 'Software Intern',
-        description: 'Migrating legacy systems to Azure cloud. Building Jenkins CI/CD pipelines and automating deployment processes.'
-    },
-    {
-        organisation: 'Recharge 2025',
-        tenure: '2025',
-        role: 'Website Team Lead',
-        description: 'Led 8-member team developing college fest website serving 10k+ users. Built registration portal with Django/Next.js that handled 3x traffic surge without downtime.'
+        roles: [
+            {
+                title: 'Software Intern',
+                tenure: '2025',
+                description: 'Migrated legacy systems to Azure cloud. Built Jenkins CI/CD pipelines and automated deployment processes.'
+            },
+        ]
     },
     {
         organisation: 'Chennai Metco',
         tenure: '2024-2025',
-        role: 'Software Intern',
-        description: 'Developed desktop application for automotive welding measurement systems.'
-    },
-    {
-        organisation: 'DEVS REC',
-        tenure: '2024-2025',
-        role: 'Technical Lead',
-        description: 'Led club website development with React.js. Implemented event management system and Git workflows. Mentored juniors through MERN stack weekend sessions.'
-    },
-    {
-        organisation: 'Hackmaggeddon Ch-1',
-        tenure: '2024',
-        role: 'Organiser',
-        description: 'Coordinated 24-hour hackathon with 500+ participants. Developed and implemented judging criteria.'
-    },
-    {
-        organisation: 'DEVS REC',
-        tenure: '2023-2024',
-        role: 'Board Member',
-        description: 'Managed technical events end-to-end for college tech club. Organized workshops and contributed to club website development.'
+        roles: [
+            {
+                title: 'Software Intern',
+                tenure: '2024-2025',
+                description: 'Developed desktop application for automotive welding measurement systems.'
+            },
+        ]
     },
 ];
 
-const ExperienceCard = ({ organisation, role, tenure, description }: ExperienceItem) => {
-    const [isOpened, setIsOpened] = useState(false);
-    const [contentRef, bounds] = useMeasure<HTMLDivElement>();
+const RoleDescription = ({ isOpened, description, withDivider = false }: { isOpened: boolean, description: string, withDivider?: boolean }) => {
+    return (
+        <AnimatePresence initial={false}>
+            {isOpened && (
+                <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.25, ease: 'easeOut' }}
+                    className="overflow-hidden"
+                >
+                    {withDivider && <hr className="opacity-[.4] mt-1 mb-2" />}
+                    <div className="text-xs text-primary-dark/60 leading-relaxed font-wotfard pt-1">
+                        {description}
+                    </div>
+                </motion.div>
+            )}
+        </AnimatePresence>
+    );
+}
+
+const ExperienceCard = ({ organisation, tenure, roles }: ExperienceItem) => {
+    const hasTimeline = roles.length > 1;
+    const [isOpened, setIsOpened] = useState(roles.some(role => role.current));
 
     return (
         <motion.div
-            layout
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ 
-                type: "spring", 
+            transition={{
+                type: "spring",
                 stiffness: 300,
                 damping: 30,
                 duration: 0.3
             }}
             onClick={() => setIsOpened(prev => !prev)}
-            className="select-none relative transition-all duration-300 cursor-pointer outline outline-primary-light/2 bg-gradient-to-b from-[var(--border-from-color)] to-[var(--border-to-color)] bg-clip-content-box shadow-[var(--shadow-inset--hover)] hover:shadow-[var(--shadow-inset)] rounded-md p-2"
+            className="select-none relative transition-shadow duration-300 cursor-pointer outline outline-primary-light/2 bg-gradient-to-b from-[var(--border-from-color)] to-[var(--border-to-color)] bg-clip-content-box shadow-[var(--shadow-inset--hover)] hover:shadow-[var(--shadow-inset)] rounded-md p-2"
         >
             {
                 isOpened && (
                     <ShinyBorder />
                 )
             }
-            <motion.div layout="position" className="flex flex-row justify-between items-center">
-                <p className="font-untitle-sans-medium text-sm tracking-wide bg-gradient-to-t from-primary-light/80 to-primary-dark/80 bg-clip-text text-transparent">
+            <div className="flex flex-row justify-between items-center">
+                <p className="font-ui text-sm tracking-wide bg-gradient-to-t from-primary-light/80 to-primary-dark/80 bg-clip-text text-transparent">
                     {organisation}
                 </p>
                 <span className="outline outline-primary-dark/20 relative pl-2 pr-2 pt-0 pb-0 rounded-full text-[.5rem] bg-primary-dark/10">
                     {isOpened && <ShinyBorder />}
                     {tenure}
                 </span>
-        </motion.div>
-            
-            <motion.p layout="position" className="text-muted">
-                {role}
-            </motion.p>
+            </div>
 
-            <AnimatePresence initial={false}>
-                <motion.div
-                    layout
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ 
-                        opacity: 1, 
-                        height: isOpened ? bounds.height : 0
-                    }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ 
-                        type: "spring",
-                        stiffness: 300,
-                        damping: 30,
-                        duration: 0.3
-                    }}
-                    className="overflow-hidden"
-                >
-                    <div ref={contentRef}>
-                        <hr className="opacity-[.4] mb-2" />
-                        <div className="text-xs text-primary-dark/60 leading-relaxed font-wotfard">
-                            {description}
-                        </div>
-                    </div>
-                </motion.div>
-            </AnimatePresence>
+            {
+                hasTimeline ? (
+                    <ol className="role-timeline">
+                        {roles.map((role) => (
+                            <li key={role.title} className={`role-item ${role.current ? 'role-item-current' : ''}`}>
+                                <div className="flex flex-row justify-between items-baseline gap-2">
+                                    <p>{role.title}</p>
+                                    <span className="role-tenure font-ui">{role.tenure}</span>
+                                </div>
+                                <RoleDescription isOpened={isOpened} description={role.description} />
+                            </li>
+                        ))}
+                    </ol>
+                ) : (
+                    <>
+                        <p>{roles[0].title}</p>
+                        <RoleDescription isOpened={isOpened} description={roles[0].description} withDivider />
+                    </>
+                )
+            }
         </motion.div>
     );
 }
@@ -126,39 +140,18 @@ const ExperienceCard = ({ organisation, role, tenure, description }: ExperienceI
 export default function Experience() {
     return (
         <div
-            className="relative h-[400px] overflow-x-hidden overflow-y-scroll thin-scrollbar"
+            className="relative h-[400px] max-[700px]:h-auto overflow-x-hidden overflow-y-auto thin-scrollbar"
         >
-            {/* <span className="absolute z-0 w-64 h-64 rounded-full left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary-dark/10 blur-3xl"></span> */}
-            <div className="space-y-2 relative z-10 flex flex-col justify-evenly h-full p-2">
-                {/* <AnimatePresence initial={false}> */}
-                    {experienceList.map((experience) => (
-                        <motion.div key={`${experience.organisation}-${experience.tenure}`} 
-                            layout
-                            transition={{
-                                type: 'spring',
-                                stiffness: 300,
-                                damping: 30,
-                                duration: .3,
-                                staggerChildren: 1
-                            }}
-                        >
-                            <div
-                                key={`${experience.organisation}-${experience.tenure}`}
-                            >
-                                <ExperienceCard
-                                    organisation={experience.organisation}
-                                    role={experience.role}
-                                    tenure={experience.tenure}
-                                    description={experience.description}
-                                    key={`${experience.organisation}-${experience.tenure}` }
-                                />
-                            </div>
-                        </motion.div>
-                    ))}
-
-                {/* </AnimatePresence> */}
+            <div className="relative z-10 flex flex-col gap-3 p-2">
+                {experienceList.map((experience) => (
+                    <ExperienceCard
+                        key={experience.organisation}
+                        organisation={experience.organisation}
+                        tenure={experience.tenure}
+                        roles={experience.roles}
+                    />
+                ))}
             </div>
         </div>
     );
 }
-

@@ -1,31 +1,6 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: 'Aeonik Bold';
-  src: url('../../public/fonts/aeonik-bold.otf');
-}
-
-@font-face {
-  font-family: 'Untitled Sans Regular';
-  src: url('../../public/fonts/TestUntitledSans-Regular.otf');
-}
-
-@font-face {
-  font-family: 'Untitled Sans Light';
-  src: url('../../public/fonts/TestUntitledSans-Light.otf');
-}
-
-@font-face {
-  font-family: 'Untitled Sans Medium';
-  src: url('../../public/fonts/TestUntitledSans-Medium.otf');
-}
-
-@font-face {
-  font-family: 'Untitled Sans Bold';
-  src: url('../../public/fonts/TestUntitledSans-Bold.otf');
-}
-
-@font-face {
   font-family: 'Wotfard';
   src: url('../../public/fonts/Wotfard.woff2');
 }
@@ -41,7 +16,6 @@
 }
 
 :root {
-  /* --background: #05060f; */
   --primary-light: #9ca3a8a5;
   --primary-dark: #d9dde2;
   --border-from-color: rgba(202, 221, 255, 0.04);
@@ -62,11 +36,9 @@
   --color-primary-light: var(--primary-light);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-aeonik-bold: 'Aeonik Bold';
-  --font-untitle-sans-regular: 'Untitled Sans Regular';
-  --font-untitle-sans-light: 'Untitled Sans Light';
-  --font-untitle-sans-medium: 'Untitled Sans Medium';
-  --font-untitle-sans-bold: 'Untitled Sans Bold';
+  --font-display: var(--font-bricolage), var(--font-geist-sans), sans-serif;
+  --font-ui: var(--font-outfit), var(--font-geist-sans), sans-serif;
+  --font-hand: var(--font-caveat), cursive;
   --font-wotfard: 'Wotfard', sans-serif;
   --font-doto: 'Doto', var(--font-wotfard);
   --font-tamil: 'Tamil';
@@ -84,7 +56,6 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
-
 
 .text-gradient {
   background-image: linear-gradient(to top, var(--color-primary-light), var(--color-primary-dark));
@@ -128,7 +99,6 @@ body {
   filter: sepia(20%) hue-rotate(360deg) saturate(100%) brightness(100%);
 }
 
-/* Loader animations */
 .loading-spinner {
   width: 40px;
   height: 40px;
@@ -157,4 +127,9 @@ body {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+@keyframes nowPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .35; transform: scale(.7); }
 }

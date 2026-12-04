@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Swiper, SwiperSlide } from 'swiper/react';
+import { motion } from 'framer-motion';
+import './Projects.css';
 
 interface ProjectItemProps {
     name: string;
@@ -15,7 +17,6 @@ interface ProjectItemProps {
 
 import 'swiper/css'
 
-
 const ProjectCard = ({ project }: { project: ProjectItemProps }) => {
     const [isExpanded, setIsExpanded] = useState(false);
 
@@ -23,11 +24,21 @@ const ProjectCard = ({ project }: { project: ProjectItemProps }) => {
         <div
             className="mx-auto border border-primary-light/30 border-dashed project-card-wrapper h-[180px] w-[180px] relative rounded-none cursor-pointer bg-gradient-to-b from-[var(--border-from-color)] to-[var(--border-to-color)] bg-clip-content-box hover:shadow-[var(--shadow-inset)] transition-all duration-300 p-4 mt-1"
             onClick={() => setIsExpanded(!isExpanded)}
+            onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setIsExpanded(!isExpanded);
+                }
+            }}
+            role="button"
+            tabIndex={0}
+            aria-expanded={isExpanded}
+            aria-label={`${project.name}, ${isExpanded ? 'hide' : 'show'} details`}
         >
             <div className="h-full flex flex-col justify-between">
                 {!isExpanded ? (
-                    <>
-                        <h3 className="font-untitle-sans-medium text-sm tracking-wide bg-gradient-to-t from-primary-light/80 to-primary-dark/80 bg-clip-text text-transparent">{project.name}</h3>
+                    <motion.div key="front" initial={{ opacity: 0, rotateY: 70 }} animate={{ opacity: 1, rotateY: 0 }} transition={{ duration: 0.35, ease: 'easeOut' }} className="h-full flex flex-col justify-between">
+                        <h3 className="font-ui text-sm tracking-wide bg-gradient-to-t from-primary-light/80 to-primary-dark/80 bg-clip-text text-transparent">{project.name}</h3>
                         <div className="flex flex-wrap gap-2 mb-3">
                             {project.stack.map((tech, index) => (
                                 <span
@@ -42,9 +53,12 @@ const ProjectCard = ({ project }: { project: ProjectItemProps }) => {
                             {project.sourceCode && (
                                 <Link
                                     href={project.sourceCode}
-                                    className="p-1.5 relative h-[28px] w-[28px] rounded-md shadow-[var(--shadow-inset)] transition-colors flex items-center justify-center"
+                                    className="project-link p-1.5 relative h-[28px] w-[28px] rounded-md shadow-[var(--shadow-inset)] flex items-center justify-center"
                                     onClick={(e) => e.stopPropagation()}
-                                    target='_'
+                                    target='_blank'
+                                    rel='noopener noreferrer'
+                                    aria-label={`${project.name} source code`}
+                                    title="Source code"
                                 >
                                     <svg
                                         viewBox="0 0 256 250"
@@ -63,9 +77,12 @@ const ProjectCard = ({ project }: { project: ProjectItemProps }) => {
                             {project.isDeployed && (
                                 <Link
                                     href={project.deploymentLink}
-                                    className="p-1.5 relative h-[28px] w-[28px] rounded-md shadow-[var(--shadow-inset)] transition-colors flex items-center justify-center"
+                                    className="project-link p-1.5 relative h-[28px] w-[28px] rounded-md shadow-[var(--shadow-inset)] flex items-center justify-center"
                                     onClick={(e) => e.stopPropagation()}
-                                    target='_'
+                                    target='_blank'
+                                    rel='noopener noreferrer'
+                                    aria-label={`Open ${project.name}`}
+                                    title="Live site"
                                 >
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-5">
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
@@ -74,17 +91,18 @@ const ProjectCard = ({ project }: { project: ProjectItemProps }) => {
                                 </Link>
                             )}
                         </div>
-                    </>
+                    </motion.div>
                 ) : (
-                    <div className="h-full flex items-center">
-                        <p className="text-xs text-primary-dark/60 leading-relaxed font-wotfard overflow-y-auto max-h-[140px]">
+                    <motion.div key="back" initial={{ opacity: 0, rotateY: 70 }} animate={{ opacity: 1, rotateY: 0 }} transition={{ duration: 0.35, ease: 'easeOut' }} className="h-full">
+                        <p className="text-xs text-primary-dark/60 leading-relaxed font-wotfard overflow-y-auto thin-scrollbar max-h-[122px] pr-1">
                             {project.description}
                         </p>
-                    </div>
+                    </motion.div>
                 )}
             </div>
 
-            {/* Card highlights */}
+            <span className="project-hint font-ui" aria-hidden="true">{isExpanded ? 'back' : 'details'}</span>
+
             <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary-light/30 to-transparent" />
             <span className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary-dark/30 to-transparent" />
         </div>
@@ -96,6 +114,7 @@ export default function ProjectsSection() {
         <div className="projects-container h-[236px] w-full pb-4">
             <Swiper
                 spaceBetween={20}
+                grabCursor
                 centeredSlides
                 centeredSlidesBounds
                 centerInsufficientSlides
@@ -127,6 +146,14 @@ export default function ProjectsSection() {
 
 const Projects: ProjectItemProps[] = [
     {
+        name: "LRC Generator",
+        stack: ['React', 'Tailwind CSS', "Typescript"],
+        sourceCode: 'https://github.com/Alien501/lrc-generator',
+        isDeployed: true,
+        deploymentLink: 'https://lrc-gen.alien501.in/',
+        description: 'LRC Generator is a user-friendly web application that allows users to paste lyrics, synchronize them with audio playback, and download the synchronized lyrics as an .lrc file. This project is built with React, featuring a modern UI styled using Tailwind CSS, state management powered by Zustand, and audio handling implemented with Howler.js.'
+    },
+    {
         name: "LRC Get",
         stack: ["React.js", "React", "Tailwind CSS"],
         sourceCode: "https://github.com/Alien501/LRC-Get",
@@ -143,15 +170,7 @@ const Projects: ProjectItemProps[] = [
         description: 'Built a dynamic hostel booking system for my college with OTP-based confirmations and automated room management using cron jobs. Streamlined the entire booking process for students and admins!.'
     },
     {
-        name: "I5 Academy",
-        stack: ['PHP', 'HTML', 'CSS', 'MySQL', 'Razorpay'],
-        sourceCode: '',
-        isDeployed: true,
-        deploymentLink: 'https://i5academy.com/',
-        description: 'An educational blog-cum quiz site with payment integration and a neat admin.'
-    },
-    {
-        name: "Hangman",
+        name: "Tamil Hangman",
         stack: ['React.js', 'Tanstack Router', 'Tailwind', 'Express.js'],
         sourceCode: 'https://github.com/Alien501/hangman',
         isDeployed: true,
@@ -159,36 +178,12 @@ const Projects: ProjectItemProps[] = [
         description: 'Tamil Hangman is a web-based word guessing game that combines traditional hangman mechanics with Tamil language support. Players guess Tamil words by selecting consonants and vowels, with a unique scoring system and responsive design.'
     },
     {
-        name: "Thirrukural API",
+        name: "Thirukkural API",
         stack: ["Node.js", "Express.js", "React", "NextUI", "Tailwind CSS"],
         sourceCode: "https://github.com/Alien501/thirukural",
         isDeployed: true,
         deploymentLink: "https://thirukkural.alien501.in/",
         description: "The Thirukural API & Frontend project is a web application designed to make the Thirukural accessible to all. Using Node.js, Express.js, React, NextUI, and Tailwind CSS, it provides a comprehensive API and a user-friendly interface to explore this ancient Tamil literary work."
-    },
-    {
-        name: "LRC Generator",
-        stack: ['React', 'Tailwind CSS', "Typescript"],
-        sourceCode: 'https://github.com/Alien501/lrc-generator',
-        isDeployed: true,
-        deploymentLink: 'https://lrc-gen.alien501.in/',
-        description: 'LRC Generator is a user-friendly web application that allows users to paste lyrics, synchronize them with audio playback, and download the synchronized lyrics as an .lrc file. This project is built with React, featuring a modern UI styled using Tailwind CSS, state management powered by Zustand, and audio handling implemented with Howler.js.'
-    },
-    {
-        name: "Custom Home Tab",
-        stack: ['Extension', "JS", "HTML", "CSS"],
-        sourceCode: 'https://github.com/Alien501/custom-home-tab',
-        isDeployed: false,
-        deploymentLink: '',
-        description: 'the Custom New Tab Extension! This browser extension replaces the default new tab page with a personalized, minimalist dashboard featuring a sleek clock display.'
-    },
-    {
-        name: "Portfolio",
-        stack: ["Next.js", "Tailwind CSS", 'CSS', "GSAP", "Framer Motion"],
-        sourceCode: "https://github.com/Alien501/portfolio",
-        isDeployed: true,
-        deploymentLink: "https://www.alien501.in",
-        description: "My personal portfolio website, The one currently you are in :-)."
     },
     {
         name: "Sync Play",
@@ -198,20 +193,4 @@ const Projects: ProjectItemProps[] = [
         deploymentLink: "https://sync-play-nu.vercel.app/signin",
         description: "A simple site made to upload offline music playlist to Spotify with ease.[Note: Still under beta and not available for mass. Maybe soon :-)]"
     },
-    {
-        name: "DEVS REC Website",
-        stack: ["React", "CSS", "JavaScript"],
-        sourceCode: "https://github.com/DevsREC/devsfest23",
-        isDeployed: true,
-        deploymentLink: "https://devsrec.club/",
-        description: "A website I made for my college's techincal club, DEVS. This is currently serving as their current website."
-    },
-    {
-        name: "REC Companion",
-        stack: ["PWA", "React", "Tailwind CSS"],
-        sourceCode: "https://github.com/DevsREC/rec_comapnion",
-        isDeployed: true,
-        deploymentLink: "https://comp.devsrec.club/",
-        description: "A PWA collabratively made under DEVS for ease access of various functionalities present and offered my college."
-    },
-];
+]

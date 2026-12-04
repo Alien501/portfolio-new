@@ -1,0 +1,53 @@
+.role-timeline {
+    position: relative;
+    margin-top: 8px;
+    padding-left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.role-timeline::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 6px;
+    bottom: 6px;
+    border-left: 1px dashed rgba(156, 163, 168, 0.35);
+}
+
+.role-item {
+    position: relative;
+}
+
+.role-item::before {
+    content: '';
+    position: absolute;
+    left: -16px;
+    top: 5px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #0b0c10;
+    border: 1px solid var(--primary-light);
+}
+
+.role-item-current::before {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    box-shadow: 0 0 6px var(--primary-dark);
+    animation: nowPulse 1.6s ease-in-out infinite;
+}
+
+.role-tenure {
+    font-size: .55rem;
+    letter-spacing: .04em;
+    white-space: nowrap;
+    color: var(--primary-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .role-item-current::before {
+        animation: none;
+    }
+}

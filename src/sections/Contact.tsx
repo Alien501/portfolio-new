@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-// import ShinyBorder from "@/components/shared/ShinyBorder";
+import ShinyBorder from "@/components/shared/ShinyBorder";
+import "./Contact.css";
 
 type ModalType = "success" | "error" | null;
 
@@ -110,25 +111,18 @@ export default function Contact() {
   };
 
   return (
-    <div className="md:h-[200px] lg:h-[400px] p-6 rounded-lg shadow-[0_4px_24px_rgba(0,0,0,0.08)]">
-      <form onSubmit={handleSubmit} className="space-y-4">
+    <div className="lg:h-[400px] p-3 pt-1">
+      <form onSubmit={handleSubmit} className="space-y-3">
         <div className="flex flex-col gap-1">
           <label
-            className="text-sm text-primary-dark/80 font-untitle-sans-medium"
+            className="contact-label font-ui"
             htmlFor="name"
           >
             Name
           </label>
           <input
-            className={`border-[1px] h-[40px] bg-[rgba(199,211,234,0.06)] px-3 rounded-md 
-                            ${
-                              errors.name
-                                ? "border-red-500/50"
-                                : "border-primary-light/12"
-                            }
-                            focus:outline-none focus:border-primary-light/30 transition-colors
-                            placeholder:text-primary-dark/30`}
-            placeholder="Enter your name"
+            className={`contact-input font-wotfard${errors.name ? " contact-input-error" : ""}`}
+            placeholder="your name"
             name="name"
             id="name"
             value={formData.name}
@@ -141,27 +135,20 @@ export default function Contact() {
             }
           />
           {errors.name && (
-            <span className="text-red-500/80 text-xs">{errors.name}</span>
+            <span className="contact-error">{errors.name}</span>
           )}
         </div>
 
         <div className="flex flex-col gap-1">
           <label
-            className="text-sm text-primary-dark/80 font-untitle-sans-medium"
+            className="contact-label font-ui"
             htmlFor="email"
           >
             Email
           </label>
           <input
-            className={`border-[1px] h-[40px] bg-[rgba(199,211,234,0.06)] px-3 rounded-md 
-                            ${
-                              errors.email
-                                ? "border-red-500/50"
-                                : "border-primary-light/12"
-                            }
-                            focus:outline-none focus:border-primary-light/30 transition-colors
-                            placeholder:text-primary-dark/30`}
-            placeholder="Enter your email"
+            className={`contact-input font-wotfard${errors.email ? " contact-input-error" : ""}`}
+            placeholder="you@example.com"
             name="email"
             id="email"
             type="email"
@@ -175,27 +162,20 @@ export default function Contact() {
             }
           />
           {errors.email && (
-            <span className="text-red-500/80 text-xs">{errors.email}</span>
+            <span className="contact-error">{errors.email}</span>
           )}
         </div>
 
         <div className="flex flex-col gap-1">
           <label
-            className="text-sm text-primary-dark/80 font-untitle-sans-medium"
+            className="contact-label font-ui"
             htmlFor="query"
           >
-            Query
+            Message
           </label>
           <textarea
-            className={`border-[1px] min-h-[100px] bg-[rgba(199,211,234,0.06)] px-3 py-2 rounded-md 
-                            ${
-                              errors.query
-                                ? "border-red-500/50"
-                                : "border-primary-light/12"
-                            }
-                            focus:outline-none focus:border-primary-light/30 transition-colors resize-none
-                            placeholder:text-primary-dark/30`}
-            placeholder="Enter your query"
+            className={`contact-input font-wotfard min-h-[90px] resize-none${errors.query ? " contact-input-error" : ""}`}
+            placeholder="say hi, or ask away..."
             name="query"
             id="query"
             value={formData.query}
@@ -208,24 +188,21 @@ export default function Contact() {
             }
           />
           {errors.query && (
-            <span className="text-red-500/80 text-xs">{errors.query}</span>
+            <span className="contact-error">{errors.query}</span>
           )}
         </div>
 
         <button
           type="submit"
           disabled={isSubmitting}
-          className={`w-full h-[40px] relative cursor-pointer rounded-md bg-primary-dark/10 outline outline-primary-light/0 relative rounded-md h-[32px] flex items-center justify-center cursor-pointer hover:shadow-[var(--shadow-inset)] transition-all duration-300
-                        hover:from-primary-light/20 hover:to-primary-dark/0 transition-all
-                        ${isSubmitting ? "opacity-50 cursor-not-allowed" : ""}
-                        relative overflow-hidden`}
+          className={`w-full bg-primary-dark/10 outline outline-primary-light/0 relative rounded-md h-[32px] flex items-center justify-center cursor-pointer hover:shadow-[var(--shadow-inset)] transition-all duration-300 ${isSubmitting ? "opacity-50 cursor-not-allowed" : ""}`}
         >
-          {/* <ShinyBorder /> */}
+          <ShinyBorder />
           {isSubmitting ? (
-            <span className="text-primary-dark/60">Submitting...</span>
+            <span className="text-sm text-primary-dark/60">Sending...</span>
           ) : (
-            <span className="text-primary-dark/80 font-untitle-sans-medium">
-              Submit
+            <span className="text-sm text-primary-dark/80">
+              Send it
             </span>
           )}
         </button>
@@ -248,8 +225,8 @@ export default function Contact() {
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ type: "spring", damping: 20, stiffness: 300 }}
               className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50
-                                w-[90%] max-w-sm rounded-lg p-6 border border-[rgba(216,236,248,0.1)]
-                                bg-black/80 
+                                w-[90%] max-w-sm rounded-none p-6 border border-dashed border-primary-light/30
+                                bg-black/80 backdrop-blur-xl 
                         hover:from-primary-light/20 hover:to-primary-dark/20"
             >
               <div className="flex flex-col items-center text-center">
@@ -257,7 +234,7 @@ export default function Contact() {
                   className={`w-16 h-16 rounded-full flex items-center justify-center mb-4
                                     ${
                                       modalState.type === "success"
-                                        ? "bg-gradient-to-b from-[rgba(134,239,172,0.1)] to-[rgba(134,239,172,0.05)]"
+                                        ? "bg-gradient-to-b from-[rgba(217,221,226,0.12)] to-[rgba(217,221,226,0.04)]"
                                         : "bg-gradient-to-b from-[rgba(252,165,165,0.1)] to-[rgba(252,165,165,0.05)]"
                                     }
                                     shadow-[inset_0_1px_1px_0_rgba(216,236,248,0.1)]`}
@@ -269,7 +246,7 @@ export default function Contact() {
                   >
                     {modalState.type === "success" ? (
                       <svg
-                        className="w-8 h-8 text-green-400"
+                        className="w-8 h-8 text-primary-dark"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -300,16 +277,16 @@ export default function Contact() {
                 </div>
 
                 <h3
-                  className={`text-lg font-untitle-sans-medium mb-2
+                  className={`text-lg font-ui mb-2
                                     ${
                                       modalState.type === "success"
-                                        ? "text-green-400"
+                                        ? "text-primary-dark"
                                         : "text-red-400"
                                     }`}
                 >
-                  {modalState.type === "success" ? "Success!" : "Error!"}
+                  {modalState.type === "success" ? "Sent ✦" : "Oops!"}
                 </h3>
-                <p className="text-primary-dark/80 mb-6 font-untitle-sans-regular">
+                <p className="text-primary-dark/80 mb-6 font-ui">
                   {modalState.message}
                 </p>
 
@@ -317,10 +294,10 @@ export default function Contact() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={closeModal}
-                  className={`px-6 py-2 rounded-full text-sm font-untitle-sans-medium
+                  className={`px-6 py-2 rounded-full text-sm font-ui
                                         ${
                                           modalState.type === "success"
-                                            ? "bg-gradient-to-b from-[rgba(134,239,172,0.1)] to-[rgba(134,239,172,0.05)] text-green-400"
+                                            ? "bg-gradient-to-b from-[rgba(217,221,226,0.12)] to-[rgba(217,221,226,0.04)] text-primary-dark"
                                             : "bg-gradient-to-b from-[rgba(252,165,165,0.1)] to-[rgba(252,165,165,0.05)] text-red-400"
                                         }
                                         shadow-[inset_0_1px_1px_0_rgba(216,236,248,0.1),inset_0_24px_48px_0_rgba(168,216,245,0.02),0_4px_8px_rgba(0,0,0,0.1)]

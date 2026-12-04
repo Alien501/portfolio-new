@@ -4,8 +4,8 @@
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    min-width: 48px;
-    min-height: 48px;
+    min-width: 40px;
+    min-height: 40px;
     z-index: 10;
     transition: all .3s ease-in-out;
 }
@@ -44,8 +44,8 @@
 }
 
 .techicon {
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
     overflow: hidden;
     display: flex;
     justify-content: center;
@@ -54,8 +54,8 @@
 
 .techicon svg {
     display: block;
-    height: 32px;
-    width: 32px;
+    height: 24px;
+    width: 24px;
     color: var(--primary-light);
     stroke: var(--primary-dark);
     transition: .3s ease;
@@ -71,6 +71,8 @@
     max-width: max-content;
     min-width: 100%;
     padding: 4px;
+    white-space: nowrap;
+    pointer-events: none;
     z-index: 20;
     display: flex;
     justify-content: center;
@@ -87,4 +89,65 @@
 .tech-card-wrapper:hover .techstack-name{
     opacity: 1;
     color: var(--primary-light);
+}
+
+.techstack-groups {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 14px 0;
+    padding: 6px 4px 22px;
+}
+
+.techstack-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 0 16px;
+    animation: techGroupIn .6s ease both;
+}
+
+.techstack-group + .techstack-group {
+    border-left: 1px dashed rgba(156, 163, 168, 0.18);
+}
+
+.techstack-group:nth-child(2) { animation-delay: .08s; }
+.techstack-group:nth-child(3) { animation-delay: .16s; }
+.techstack-group:nth-child(4) { animation-delay: .24s; }
+
+.techstack-group-items {
+    display: flex;
+    gap: 8px;
+}
+
+.techstack-group-title {
+    font-size: .6rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--primary-light);
+}
+
+@keyframes techGroupIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .techstack-group { animation: none; }
+}
+
+@media (max-width: 1024px) {
+    .techstack-groups {
+        gap: 16px 0;
+    }
+
+    .techstack-group {
+        padding: 0 12px;
+    }
+
+    .techstack-group + .techstack-group {
+        border-left: 0;
+    }
 }

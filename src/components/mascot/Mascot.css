@@ -1,0 +1,180 @@
+.mascot {
+    --look-x: 0px;
+    --look-y: 0px;
+    position: absolute;
+    right: 14px;
+    bottom: 10px;
+    z-index: 20;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    opacity: .75;
+    transition: opacity .3s ease;
+}
+
+.mascot:hover,
+.mascot:focus-visible,
+.mascot-talking {
+    opacity: 1;
+}
+
+.mascot-body {
+    display: block;
+    filter: drop-shadow(0 0 8px var(--primary-light));
+    animation: mascotBob 3s ease-in-out infinite;
+}
+
+.mascot:hover .mascot-body {
+    animation: mascotWiggle .5s ease-in-out infinite;
+}
+
+.mascot-eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mascotBlink 4.5s infinite;
+}
+
+.mascot-pupils {
+    transform: translate(var(--look-x), var(--look-y));
+    transition: transform .1s linear;
+}
+
+.mascot-hop {
+    animation: mascotHop .5s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.mascot-bubble {
+    position: absolute;
+    right: calc(100% + 4px);
+    bottom: 60%;
+    width: max-content;
+    max-width: min(230px, 62vw);
+    padding: 3px 10px;
+    border: 1px dashed rgba(156, 163, 168, 0.4);
+    border-radius: 12px 12px 2px 12px;
+    background: rgba(11, 12, 16, 0.75);
+    backdrop-filter: blur(6px);
+    color: var(--primary-dark);
+    font-size: 1rem;
+    line-height: 1.15;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(6px) scale(.9);
+    transform-origin: bottom right;
+    transition: opacity .25s ease, transform .25s cubic-bezier(.34, 1.56, .64, 1);
+    pointer-events: none;
+}
+
+.mascot:hover .mascot-bubble,
+.mascot:focus-visible .mascot-bubble,
+.mascot-talking .mascot-bubble {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.mascot-prop {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    color: var(--primary-dark);
+    text-shadow: 0 0 6px var(--primary-light);
+    pointer-events: none;
+}
+
+.mascot-prop-stars {
+    font-size: .55rem;
+    letter-spacing: 1px;
+    animation: mascotStars .5s steps(2) infinite;
+}
+
+.mascot-prop-notes {
+    font-size: .8rem;
+    animation: mascotFloat 1.6s ease-in-out infinite;
+}
+
+.mascot-prop-zzz {
+    left: 85%;
+    font-size: .7rem;
+    font-style: italic;
+    animation: mascotFloat 2.4s ease-in-out infinite;
+}
+
+.mascot-hat {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: mascotHatDrop .45s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.mascot-sleeping .mascot-body,
+.mascot-sleeping:hover .mascot-body {
+    animation: mascotBreathe 3.2s ease-in-out infinite;
+}
+
+.mascot-sleeping .mascot-eyes {
+    animation: none;
+    transform: scaleY(.12);
+}
+
+.mascot-sleeping .mascot-pupils {
+    opacity: 0;
+}
+
+@keyframes mascotStars {
+    0% { opacity: 1; }
+    100% { opacity: .45; }
+}
+
+@keyframes mascotFloat {
+    0% { opacity: 0; transform: translate(-50%, 4px); }
+    40% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-30%, -10px); }
+}
+
+@keyframes mascotHatDrop {
+    from { opacity: 0; transform: translateY(-14px) rotate(-12deg); }
+    to { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes mascotBreathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04, .96); }
+}
+
+@keyframes mascotBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes mascotWiggle {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: rotate(6deg); }
+}
+
+@keyframes mascotBlink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(.1); }
+}
+
+@keyframes mascotHop {
+    0% { transform: translateY(0) scale(1); }
+    40% { transform: translateY(-12px) scale(1.08, .94); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mascot-body,
+    .mascot:hover .mascot-body,
+    .mascot-eyes,
+    .mascot-sleeping .mascot-body,
+    .mascot-prop,
+    .mascot-hat {
+        animation: none;
+    }
+
+    .mascot-prop {
+        opacity: 1;
+    }
+}

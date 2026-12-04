@@ -1,0 +1,61 @@
+.hooman-mode {
+    position: absolute;
+    inset: 0;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+}
+
+.hooman-icon {
+    color: var(--primary-light);
+    filter: drop-shadow(0 0 10px var(--primary-light));
+    margin-bottom: 6px;
+}
+
+.hooman-mode-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .7rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--primary-light);
+}
+
+.hooman-note {
+    font-size: 1.35rem;
+    line-height: 1.15;
+    color: var(--primary-light);
+}
+
+.hooman-live-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--primary-dark);
+    box-shadow: 0 0 6px var(--primary-dark);
+    animation: nowPulse 1.6s ease-in-out infinite;
+}
+
+.hooman-battery-bar {
+    animation: hoomanCharge 2.4s ease-in-out infinite;
+}
+
+.hooman-battery-bar:nth-of-type(3) { animation-delay: .3s; }
+.hooman-battery-bar:nth-of-type(4) { animation-delay: .6s; }
+
+@keyframes hoomanCharge {
+    0%, 100% { opacity: .2; }
+    50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hooman-live-dot,
+    .hooman-battery-bar {
+        animation: none;
+    }
+}

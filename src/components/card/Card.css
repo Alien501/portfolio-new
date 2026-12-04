@@ -47,7 +47,6 @@
     content: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
     position: absolute;
     z-index: 0;
-    /* top: -2px; */
     right: 0;
     left: 0;
     width: 100%;
@@ -58,7 +57,6 @@
     text-decoration-line: underline;
     opacity: 0;
     will-change: opacity;
-    /* filter: drop-shadow(0px 0px 0px var(--foreground)); */
 }
 
 .card-container:hover .card-heading-text::before {
@@ -83,5 +81,41 @@
         transform: translate3d(-1px, 0, 0);
     } 100% {
         transform: translate3d(-40px, 0, 0);
+    }
+}
+
+.card-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .4s ease;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(209, 228, 250, 0.09), transparent 65%);
+}
+
+.card-container:hover::before {
+    opacity: 1;
+}
+
+.card-title-icon {
+    display: inline-flex;
+}
+
+.card-container:hover .card-title-icon {
+    animation: iconBoop .6s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+@keyframes iconBoop {
+    0% { transform: scale(1) rotate(0deg); }
+    40% { transform: scale(1.25) rotate(-10deg); }
+    70% { transform: scale(.95) rotate(6deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-container:hover .card-title-icon {
+        animation: none;
     }
 }

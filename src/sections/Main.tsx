@@ -3,7 +3,7 @@ import Card from '@/components/card/Card';
 import Techstack from '@/sections/TechStack';
 import Experience from '@/sections/Experience';
 import Contact from '@/sections/Contact';
-import Education from '@/sections/Education';
+import Hooman from '@/sections/Hooman';
 import Resume from '@/sections/Resume';
 import Social from '@/sections/Social';
 import ProjectsSection from '@/sections/Projects';
@@ -50,7 +50,7 @@ export default function Main() {
         <Card title="About" child={<About />} icon={<PersonIcon />} />
       </div>
       <div className="education-section border-dashed border-l-1 border-l-primary-light/10">
-        <Card title="Hover Me" child={<Education />} icon={<CakeIcon />} />
+        <Card title="Hooman" child={<Hooman />} icon={<CakeIcon />} fill />
       </div>
     </>
   );

@@ -3,7 +3,6 @@
 }
 
 .education-section:hover .cake-fire {
-    /* transform: translateY(100px); */
     animation: animateFlame .5s ease 0s infinite alternate-reverse;
     transform-origin: bottom center;
 }

@@ -56,7 +56,6 @@ const CharacterBlock = memo(({charMap = defaultCharMap}: CharacterBlockProps) =>
 
 CharacterBlock.displayName = 'CharacterBlock';
 
-// Character maps for digits 0-9
 const DIGIT_MAPS = [
     [[1, 1, 1], [1, 0, 1], [1, 0, 1], [1, 0, 1], [1, 1, 1]], // 0
     [[1, 1, 0], [0, 1, 0], [0, 1, 0], [0, 1, 0], [1, 1, 1]], // 1
@@ -70,7 +69,6 @@ const DIGIT_MAPS = [
     [[1, 1, 1], [1, 0, 1], [1, 1, 1], [0, 0, 1], [1, 1, 1]], // 9
 ] as const;
 
-// Special characters (colon, letters H, E, L, !)
 const SPECIAL_MAPS = {
     colon: [[0, 0, 0], [0, 1, 0], [0, 0, 0], [0, 1, 0], [0, 0, 0]],
     H: [[1, 0, 1], [1, 0, 1], [1, 1, 1], [1, 0, 1], [1, 0, 1]],

@@ -1,0 +1,26 @@
+.sparkle-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.sparkle {
+    position: absolute;
+    line-height: 1;
+    color: var(--primary-dark);
+    text-shadow: 0 0 6px var(--primary-light);
+    animation: sparklePop .7s ease-out forwards;
+}
+
+@keyframes sparklePop {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(.2) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--rot));
+    }
+}

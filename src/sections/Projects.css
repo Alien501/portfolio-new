@@ -1,11 +1,10 @@
-/* Project Card Styles */
 .project-card-wrapper {
     position: relative;
     display: flex;
     overflow: hidden;
     z-index: 10;
     backdrop-filter: blur(8px);
-    transition: all 0.3s ease-in-out;
+    transition: all 0.35s cubic-bezier(.34, 1.56, .64, 1);
 }
 
 .project-card-wrapper .highlight {
@@ -29,7 +28,7 @@
 }
 
 .project-card-wrapper:hover {
-    transform: translateY(-2px);
+    transform: translateY(-4px) rotate(-1.5deg);
     box-shadow: 0 12px 24px rgba(0,0,0,0.4);
 }
 
@@ -50,8 +49,6 @@
     }
 }
 
-
-/* Custom scrollbar for description text */
 .description-content p::-webkit-scrollbar {
     width: 3px;
 }
@@ -66,13 +63,11 @@
     border-radius: 20px;
 }
 
-/* For Firefox */
 .description-content p {
     scrollbar-width: thin;
     scrollbar-color: rgba(99, 133, 255, 0.2) rgba(99, 133, 255, 0.05);
 }
 
-/* Fix for horizontal scrollbar in Projects container */
 .projects-container::-webkit-scrollbar {
     height: 4px;
 }
@@ -84,4 +79,45 @@
 .projects-container::-webkit-scrollbar-thumb {
     background-color: rgba(99, 133, 255, 0.2);
     border-radius: 20px;
+}
+
+.project-card-wrapper {
+    perspective: 600px;
+}
+
+.project-card-wrapper:focus-visible {
+    outline: 1px solid var(--primary-dark);
+    outline-offset: 2px;
+}
+
+.project-hint {
+    position: absolute;
+    left: 16px;
+    bottom: 22px;
+    font-size: .55rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--primary-light);
+    opacity: .45;
+    transition: opacity .3s ease;
+    pointer-events: none;
+}
+
+.project-hint::after {
+    content: ' \21BB';
+}
+
+.project-card-wrapper:hover .project-hint {
+    opacity: 1;
+}
+
+.project-link {
+    color: var(--primary-light);
+    transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), color .3s ease;
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+    color: var(--primary-dark);
+    transform: translateY(-2px) scale(1.1);
 }
