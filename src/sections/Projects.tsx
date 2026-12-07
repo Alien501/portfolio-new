@@ -146,6 +146,14 @@ export default function ProjectsSection() {
 
 const Projects: ProjectItemProps[] = [
     {
+        name: "Memizer",
+        stack: ["Flutter", "Android", "Riverpod",],
+        sourceCode: "",
+        deploymentLink: "https://memizer.alien501.in/",
+        isDeployed: true,
+        description: "Your memes, out of your gallery. One vault for every photo, video, GIF and sound meme you have. Tagged, searchable and ready to send."
+    },
+    {
         name: "LRC Generator",
         stack: ['React', 'Tailwind CSS', "Typescript"],
         sourceCode: 'https://github.com/Alien501/lrc-generator',
@@ -160,6 +168,14 @@ const Projects: ProjectItemProps[] = [
         isDeployed: true,
         deploymentLink: "https://lrc-get.alien501.in/",
         description: "This website provides a convenient platform to retrieve both synchronized and non-synchronized lyrics for songs from diverse sources."
+    },
+    {
+        name: "Customisable New Tab Dashboard",
+        stack: ["JS", "HTML", "CSS", "Web Extension"],
+        sourceCode: "https://github.com/Alien501/custom-home-tab",
+        isDeployed: true,
+        deploymentLink: "https://chromewebstore.google.com/detail/customisable-new-tab-dash/cmodeblkkghmddfcpioapgcpmecapojc",
+        description: "A clean, customisable new tab page with a to-do list, pomodoro timer, bookmarks, ambient effects and more."
     },
     {
         name: "Hostel Booking App",
@@ -184,13 +200,5 @@ const Projects: ProjectItemProps[] = [
         isDeployed: true,
         deploymentLink: "https://thirukkural.alien501.in/",
         description: "The Thirukural API & Frontend project is a web application designed to make the Thirukural accessible to all. Using Node.js, Express.js, React, NextUI, and Tailwind CSS, it provides a comprehensive API and a user-friendly interface to explore this ancient Tamil literary work."
-    },
-    {
-        name: "Sync Play",
-        stack: ["Next.js", "Spotify API", "Tailwind CSS"],
-        sourceCode: "https://github.com/Alien501/sync-play-template",
-        isDeployed: true,
-        deploymentLink: "https://sync-play-nu.vercel.app/signin",
-        description: "A simple site made to upload offline music playlist to Spotify with ease.[Note: Still under beta and not available for mass. Maybe soon :-)]"
     },
 ]

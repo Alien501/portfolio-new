@@ -65,8 +65,8 @@ export default function HoomanStatus() {
 
     return (
         <p className="hero-status font-ui">
-            <span className="hero-status-time">{status.time} IST</span>
-            <span aria-hidden="true"> · </span>
+            {/* <span className="hero-status-time">{status.time} IST</span> */}
+            {/* <span aria-hidden="true"> · </span> */}
             {status.line}
         </p>
     );

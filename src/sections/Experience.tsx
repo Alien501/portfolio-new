@@ -24,14 +24,14 @@ const experienceList: ExperienceItem[] = [
         tenure: '2025 - Present',
         roles: [
             {
-                title: 'Software Development Engineer',
+                title: 'Software Engineer - I',
                 tenure: 'Jul 2026 - Present',
                 description: 'Building and shipping features across the Assetplus mutual funds platform, working end to end with React, Node.js, Express, and Flutter.',
                 current: true
             },
             {
                 title: 'SDE Intern',
-                tenure: '2025 - Jul 2026',
+                tenure: 'Oct, 2025 - Jun, 2026',
                 description: 'Enhanced the Assetplus mutual funds platform by actively developing with a tech stack of React, Node.js, Express, and Flutter.'
             },
         ]
@@ -42,7 +42,7 @@ const experienceList: ExperienceItem[] = [
         roles: [
             {
                 title: 'Software Intern',
-                tenure: '2025',
+                tenure: 'Jan, 2025 - July, 2025',
                 description: 'Migrated legacy systems to Azure cloud. Built Jenkins CI/CD pipelines and automated deployment processes.'
             },
         ]
