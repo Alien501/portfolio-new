@@ -1,13 +1,21 @@
 'use client'
 
 import { useEffect, useRef } from 'react';
+import { useSeason } from '@/lib/useSeason';
 import './Sparkles.css';
 
 const GLYPHS = ['✦', '✧', '⋆'];
 const SPARKLES_PER_CLICK = 6;
+const FIREWORK_SPARKLES_PER_CLICK = 16;
 
 export default function Sparkles() {
     const layerRef = useRef<HTMLDivElement | null>(null);
+    const isFireworkRef = useRef(false);
+    const { newYear, diwali, birthday } = useSeason();
+
+    useEffect(() => {
+        isFireworkRef.current = newYear || diwali || birthday;
+    }, [newYear, diwali, birthday]);
 
     useEffect(() => {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -16,12 +24,15 @@ export default function Sparkles() {
             const layer = layerRef.current;
             if (!layer) return;
 
-            for (let i = 0; i < SPARKLES_PER_CLICK; i++) {
-                const angle = (Math.PI * 2 * i) / SPARKLES_PER_CLICK + Math.random() * 0.6;
-                const distance = 22 + Math.random() * 30;
+            const isFirework = isFireworkRef.current;
+            const count = isFirework ? FIREWORK_SPARKLES_PER_CLICK : SPARKLES_PER_CLICK;
+
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + Math.random() * 0.6;
+                const distance = isFirework ? 50 + Math.random() * 70 : 22 + Math.random() * 30;
                 const sparkle = document.createElement('span');
 
-                sparkle.className = 'sparkle';
+                sparkle.className = isFirework ? 'sparkle sparkle-firework' : 'sparkle';
                 sparkle.textContent = GLYPHS[i % GLYPHS.length];
                 sparkle.style.left = `${e.clientX}px`;
                 sparkle.style.top = `${e.clientY}px`;

@@ -1,0 +1,41 @@
+.star-catch {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(2px);
+    animation: fadeIn .3s ease both;
+}
+
+.star-catch-hud {
+    position: absolute;
+    top: 18px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    color: var(--primary-dark);
+    text-shadow: 0 0 6px var(--primary-light);
+    pointer-events: none;
+}
+
+.star-catch-star {
+    position: absolute;
+    top: -3rem;
+    padding: 10px;
+    border: 0;
+    background: none;
+    line-height: 1;
+    color: var(--primary-dark);
+    text-shadow: 0 0 10px var(--primary-light);
+    cursor: pointer;
+    animation: starCatchFall linear forwards;
+}
+
+@keyframes starCatchFall {
+    from { translate: 0 0; rotate: 0deg; }
+    to { translate: 0 calc(100vh + 6rem); rotate: 220deg; }
+}

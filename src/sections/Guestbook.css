@@ -1,0 +1,76 @@
+.guestbook {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.guestbook-trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.guestbook-entries {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 190px;
+    padding-right: 4px;
+    overflow-y: auto;
+}
+
+.guestbook-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding-left: 10px;
+    border-left: 1px dashed rgba(156, 163, 168, 0.35);
+}
+
+.guestbook-name {
+    font-size: .55rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--primary-light);
+}
+
+.guestbook-message {
+    font-size: 1.05rem;
+    line-height: 1.15;
+    color: var(--primary-dark);
+    overflow-wrap: anywhere;
+}
+
+.guestbook-empty {
+    font-size: 1.05rem;
+    color: var(--primary-light);
+}
+
+.contact-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.contact-tab {
+    padding: 0 0 2px;
+    border: 0;
+    border-bottom: 1px dashed transparent;
+    background: none;
+    font-size: .6rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--primary-light);
+    opacity: .55;
+    cursor: pointer;
+    transition: opacity .3s ease, border-color .3s ease;
+}
+
+.contact-tab:hover,
+.contact-tab-active {
+    opacity: 1;
+    border-bottom-color: var(--primary-light);
+}

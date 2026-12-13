@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ShinyBorder from "@/components/shared/ShinyBorder";
 import "./Contact.css";
+import Guestbook from "@/sections/Guestbook";
+import { loadVisitorInfo } from "@/lib/visitors";
 
 type ModalType = "success" | "error" | null;
 
@@ -15,6 +17,12 @@ export default function Contact() {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [tab, setTab] = useState<"message" | "guestbook">("message");
+  const [hasGuestbook, setHasGuestbook] = useState(false);
+
+  useEffect(() => {
+    loadVisitorInfo().then((info) => setHasGuestbook(info.hasGuestbook));
+  }, []);
   const [modalState, setModalState] = useState<{
     isOpen: boolean;
     type: ModalType;
@@ -112,6 +120,27 @@ export default function Contact() {
 
   return (
     <div className="lg:h-[400px] p-3 pt-1">
+      {hasGuestbook && (
+        <div className="contact-tabs font-ui">
+          <button
+            type="button"
+            className={`contact-tab ${tab === "message" ? "contact-tab-active" : ""}`}
+            onClick={() => setTab("message")}
+          >
+            Message me
+          </button>
+          <button
+            type="button"
+            className={`contact-tab ${tab === "guestbook" ? "contact-tab-active" : ""}`}
+            onClick={() => setTab("guestbook")}
+          >
+            Guestbook
+          </button>
+        </div>
+      )}
+      {tab === "guestbook" ? (
+        <Guestbook />
+      ) : (
       <form onSubmit={handleSubmit} className="space-y-3">
         <div className="flex flex-col gap-1">
           <label
@@ -207,6 +236,7 @@ export default function Contact() {
           )}
         </button>
       </form>
+      )}
 
       <AnimatePresence>
         {modalState.isOpen && (

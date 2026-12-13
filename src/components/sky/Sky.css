@@ -1,0 +1,35 @@
+.background canvas {
+    transition: opacity 2s ease, filter 2s ease;
+}
+
+.background::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+[data-sky='night'] .background canvas {
+    filter: brightness(1.4);
+}
+
+[data-sky='day'] .background canvas {
+    opacity: .6;
+}
+
+[data-sky='dawn'] .background::after {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(209, 228, 250, 0.11), transparent 45%);
+}
+
+[data-sky='day'] .background::after {
+    opacity: 1;
+    background: radial-gradient(ellipse at 50% -10%, rgba(209, 228, 250, 0.08), transparent 60%);
+}
+
+[data-sky='dusk'] .background::after {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(156, 163, 168, 0.09), transparent 35%);
+}

@@ -6,6 +6,9 @@ import Main from '@/sections/Main';
 import Loader from '@/sections/Loader';
 import Sparkles from '@/components/sparkles/Sparkles';
 import EasterEggs from '@/components/easter-eggs/EasterEggs';
+import Season from '@/components/season/Season';
+import Sky from '@/components/sky/Sky';
+import StarCatch from '@/components/game/StarCatch';
 import { useEffect, useState } from 'react';
 
 const ENTERED_KEY = 'alien501:entered';
@@ -26,6 +29,9 @@ export default function Home() {
     <>
     <Sparkles />
     <EasterEggs />
+    <Season />
+    <Sky />
+    <StarCatch />
     <div className="container h-screen overflow-hidden relative z-10 select-none">
       <Background />
       {showLoader ? (

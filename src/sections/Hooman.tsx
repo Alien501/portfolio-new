@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { NOW } from '@/lib/now';
 import './Hooman.css';
 
 type NowPlaying = {
@@ -20,7 +21,7 @@ type HoomanMode = {
 }
 
 const games = [
-    { title: 'RDR2 2', note: 'one more mission. famous last words.' },
+    { title: 'RDR2', note: 'one more mission. famous last words.' },
     { title: 'GTA 6', note: 'five stars. zero regrets.' },
     { title: 'The Walking Dead', note: 'gets attached. loses everyone. plays again.' },
     { title: 'It Takes Two', note: 'player 2 slot: still vacant.' },
@@ -59,6 +60,16 @@ const getListeningMode = (nowPlaying: NowPlaying | null): HoomanMode => {
 }
 
 const getModes = (nowPlaying: NowPlaying | null, round: number): HoomanMode[] => [
+    {
+        mode: 'Right now',
+        title: NOW.text,
+        note: `as of ${NOW.updated}.`,
+        icon: (
+            <Icon>
+                <path d="M13 2L4 14h7l-1 8 9-12h-7z" />
+            </Icon>
+        ),
+    },
     getListeningMode(nowPlaying),
     {
         mode: 'Playing',

@@ -1,13 +1,15 @@
 'use client'
 
 import { useEffect, useState } from 'react';
+import { getHomeTime } from '@/lib/homeTime';
+import { Season } from '@/lib/season';
+import { useSeason } from '@/lib/useSeason';
 
 type Status = {
     time: string,
     line: string,
 }
 
-const HOME_TIME_ZONE = 'Asia/Kolkata';
 const REFRESH_MS = 30000;
 
 const getStatusLines = (hour: number, isWeekend: boolean): string[] => {
@@ -26,40 +28,39 @@ const getStatusLines = (hour: number, isWeekend: boolean): string[] => {
     return ['off work. somewhere in the cycle: music, games, code.', 'one more game. allegedly.', 'headphones on. world off.'];
 }
 
-const getStatusLine = (hour: number, isWeekend: boolean, day: number) => {
-    const lines = getStatusLines(hour, isWeekend);
+const getSeasonalLines = (season: Season): string[] => {
+    if (season.birthday) return ['one year older. no wiser.'];
+    if (season.diwali) return ['lighting lamps. avoiding the loud ones.'];
+    if (season.pongal) return ['pongalo pongal. eating, mostly.'];
+    if (season.newYear) return ['making resolutions. breaking them by friday.', 'new year, same bugs.'];
+    if (season.christmas) return ['waiting for santa. and for the build.'];
+    return [];
+}
+
+const getStatusLine = (hour: number, isWeekend: boolean, day: number, season: Season) => {
+    const isAsleep = hour >= 2 && hour < 6;
+    const lines = [...(isAsleep ? [] : getSeasonalLines(season)), ...getStatusLines(hour, isWeekend)];
     return lines[(hour + day) % lines.length];
 }
 
-const getStatus = (): Status => {
-    const now = new Date();
-    const parts = new Intl.DateTimeFormat('en-GB', {
-        timeZone: HOME_TIME_ZONE,
-        hour: '2-digit',
-        minute: '2-digit',
-        weekday: 'short',
-        day: 'numeric',
-        hour12: false,
-    }).formatToParts(now);
-
-    const getPart = (type: string) => parts.find(part => part.type === type)?.value ?? '';
-    const hour = Number(getPart('hour')) % 24;
-    const weekday = getPart('weekday');
+const getStatus = (season: Season): Status => {
+    const { hour, minute, day, isWeekend } = getHomeTime();
 
     return {
-        time: `${String(hour).padStart(2, '0')}:${getPart('minute')}`,
-        line: getStatusLine(hour, weekday === 'Sat' || weekday === 'Sun', Number(getPart('day'))),
+        time: `${String(hour).padStart(2, '0')}:${minute}`,
+        line: getStatusLine(hour, isWeekend, day, season),
     };
 }
 
 export default function HoomanStatus() {
     const [status, setStatus] = useState<Status | null>(null);
+    const season = useSeason();
 
     useEffect(() => {
-        setStatus(getStatus());
-        const interval = setInterval(() => setStatus(getStatus()), REFRESH_MS);
+        setStatus(getStatus(season));
+        const interval = setInterval(() => setStatus(getStatus(season)), REFRESH_MS);
         return () => clearInterval(interval);
-    }, []);
+    }, [season]);
 
     if (!status) return null;
 

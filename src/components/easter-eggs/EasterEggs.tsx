@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { alienReact, AlienReaction, launchSpaceMode, SPACE_EVENT } from '@/lib/alien';
+import { SeasonPreview, toggleSeasonPreview } from '@/lib/season';
 import './EasterEggs.css';
 
 type ShootingStar = {
@@ -34,7 +35,17 @@ const JOKES = [
     "my hooman's code has no bugs. only witnesses.",
 ];
 
-const LONGEST_WORD = 5;
+// Typing one of these previews that season on any date; typing it again goes back to the calendar
+const SEASON_PREVIEWS: Record<SeasonPreview, string> = {
+    winter: 'winter mode. my hooman still refuses a jacket.',
+    xmas: 'ho ho ho. my hooman asked santa for fewer bugs. santa laughed.',
+    newyear: 'new year, same bugs.',
+    pongal: 'pongalo pongal. my hooman is here for the sakkarai pongal.',
+    diwali: 'happy deepavali. my hooman bought sparklers. only sparklers.',
+    bday: "it is my hooman's birthday. act surprised.",
+};
+
+const LONGEST_WORD = 7;
 
 let hasGreetedDevTools = false;
 
@@ -51,7 +62,9 @@ const greetDevTools = () => {
         "since you made it this far, some things to try on the page:\n\n" +
         "  type  rdr2 / gta / music / joke / 501\n" +
         "  type  space   (or click a star near the name)\n" +
-        "  type  sleep   (or just leave me alone for 30 seconds)\n\n" +
+        "  type  sleep   (or just leave me alone for 30 seconds)\n" +
+        "  type  winter / xmas / newyear / pongal / diwali / bday   (again to undo)\n" +
+        "  click me 10 times, fast\n\n" +
         "- 501",
         'color:#9ca3a8;font-size:12px;line-height:1.6;'
     );
@@ -138,6 +151,14 @@ export default function EasterEggs() {
                 typed = '';
                 alienReact({ line: JOKES[jokeIndex % JOKES.length], duration: 5000 });
                 jokeIndex += 1;
+                return;
+            }
+
+            const preview = (Object.keys(SEASON_PREVIEWS) as SeasonPreview[]).find(name => typed.endsWith(name));
+            if (preview) {
+                typed = '';
+                const isOn = toggleSeasonPreview(preview);
+                alienReact({ line: isOn ? SEASON_PREVIEWS[preview] : 'back to the regular void.', duration: 5000 });
                 return;
             }
 

@@ -8,6 +8,8 @@ import Clock from '@/components/clock';
 import Mascot from '@/components/mascot/Mascot';
 import HoomanStatus from '@/components/status/HoomanStatus';
 import { launchSpaceMode } from '@/lib/alien';
+import { getNewYear } from '@/lib/season';
+import { useSeason } from '@/lib/useSeason';
 
 gsap.registerPlugin(SplitText);
 
@@ -15,6 +17,8 @@ export default function HeroSection() {
     const heroTexts = ['ALIEN501', 'VIGNESH'];
     const [heroText, setHeroText] = useState<number>(0);
     const heroTextRef = useRef<HTMLParagraphElement | null>(null);
+    const { newYear } = useSeason();
+    const tagline = newYear ? `HELLO ${getNewYear()}` : 'SOFTWARE DEVELOPER';
 
     const onHeroTextClicked = () => {
         setHeroText(prev => (prev + 1) % 2);
@@ -49,7 +53,7 @@ export default function HeroSection() {
                     </p>
                 </div>
                 <p className="font-doto hero-tag-text font-semibold text-xl tracking-wide text-shadow bg-gradient-to-t from-primary-light to-primary-dark bg-clip-text text-transparent">
-                    {heroText == 0? "SOFTWARE DEVELOPER": "!Normal Hooman Being"}
+                    {heroText == 0? tagline: "!Normal Hooman Being"}
                 </p>
                 <div className='w-full h-[40px] flex items-center justify-center'>
                     <Clock />
