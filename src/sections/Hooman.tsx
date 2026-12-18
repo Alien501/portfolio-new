@@ -29,7 +29,7 @@ const games = [
 ];
 
 const MODE_DURATION_MS = 5000;
-const NOW_PLAYING_REFRESH_MS = 60000;
+const NOW_PLAYING_REFRESH_MS = 20000;
 
 const Icon = ({ children }: { children: React.ReactNode }) => (
     <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round">
