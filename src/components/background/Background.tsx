@@ -103,6 +103,18 @@ export default function Background() {
             
             draw() {
                 if(!ctx) return;
+                if (document.documentElement.classList.contains('pixel-mode')) {
+                    const side = this.size > 0.8 ? 4 : 2;
+                    ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                    ctx.fillRect(Math.round(this.x / 2) * 2, Math.round(this.y / 2) * 2, side, side);
+                    return;
+                }
+                if (document.documentElement.classList.contains('ascii-mode')) {
+                    ctx.font = '12px monospace';
+                    ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                    ctx.fillText(this.size > 0.9 ? '*' : this.size > 0.6 ? '+' : '.', this.x, this.y);
+                    return;
+                }
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                 ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;

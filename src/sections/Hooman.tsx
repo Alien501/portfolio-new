@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { BatteryIcon, BoltIcon, GamepadIcon, HeadphonesIcon, MoonIcon, PlanetIcon, TerminalIcon } from '@/components/shared/icons/modes';
 import { NOW } from '@/lib/now';
 import './Hooman.css';
 
@@ -31,20 +32,8 @@ const games = [
 const MODE_DURATION_MS = 5000;
 const NOW_PLAYING_REFRESH_MS = 20000;
 
-const Icon = ({ children }: { children: React.ReactNode }) => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round">
-        {children}
-    </svg>
-);
-
 const getListeningMode = (nowPlaying: NowPlaying | null): HoomanMode => {
-    const icon = (
-        <Icon>
-            <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
-            <path d="M4 14h3v6H5a1 1 0 0 1-1-1z" />
-            <path d="M20 14h-3v6h2a1 1 0 0 0 1-1z" />
-        </Icon>
-    );
+    const icon = <HeadphonesIcon />;
 
     if (!nowPlaying?.title) {
         return { mode: 'Listening', title: 'something on loop', note: 'headphones on. world off.', icon };
@@ -59,75 +48,44 @@ const getListeningMode = (nowPlaying: NowPlaying | null): HoomanMode => {
     };
 }
 
-const getModes = (nowPlaying: NowPlaying | null, round: number): HoomanMode[] => [
+const getModes = (nowPlaying: NowPlaying | null, liveGame: string | null, round: number): HoomanMode[] => [
     {
         mode: 'Right now',
         title: NOW.text,
         note: `as of ${NOW.updated}.`,
-        icon: (
-            <Icon>
-                <path d="M13 2L4 14h7l-1 8 9-12h-7z" />
-            </Icon>
-        ),
+        icon: <BoltIcon />,
     },
     getListeningMode(nowPlaying),
     {
         mode: 'Playing',
-        title: games[round % games.length].title,
-        note: games[round % games.length].note,
-        icon: (
-            <Icon>
-                <rect x="2" y="7" width="20" height="10" rx="5" />
-                <path d="M7 10v4M5 12h4" />
-                <circle cx="15.5" cy="11" r=".6" />
-                <circle cx="18" cy="13.5" r=".6" />
-            </Icon>
-        ),
+        title: liveGame ?? games[round % games.length].title,
+        note: liveGame ? 'in game right now. do not disturb.' : games[round % games.length].note,
+        isLive: Boolean(liveGame),
+        icon: <GamepadIcon />,
     },
     {
         mode: 'Decoding',
         title: 'how things work under the hood',
         note: 'curiosity killed the cat. the cat had no devtools.',
-        icon: (
-            <Icon>
-                <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" />
-            </Icon>
-        ),
+        icon: <TerminalIcon />,
     },
     {
         mode: 'Stargazing',
         title: 'the night sky, and everything past it',
         note: "the universe doesn't care. weirdly comforting.",
-        icon: (
-            <Icon>
-                <circle cx="12" cy="12" r="5" />
-                <ellipse cx="12" cy="12" rx="10" ry="3.5" transform="rotate(-20 12 12)" />
-            </Icon>
-        ),
+        icon: <PlanetIcon />,
     },
     {
         mode: 'Social battery',
         title: 'ambivert',
         note: 'died at the last party. still mourning.',
-        icon: (
-            <Icon>
-                <rect x="2" y="8" width="17" height="8" rx="2" />
-                <path d="M22 11v2" />
-                <path className="hooman-battery-bar" d="M6 11v2" />
-                <path className="hooman-battery-bar" d="M9.5 11v2" />
-                <path className="hooman-battery-bar" d="M13 11v2" />
-            </Icon>
-        ),
+        icon: <BatteryIcon />,
     },
     {
         mode: 'Sleeping',
         title: 'recharging',
         note: 'a free trial of not existing.',
-        icon: (
-            <Icon>
-                <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
-            </Icon>
-        ),
+        icon: <MoonIcon />,
     },
 ];
 
@@ -135,24 +93,26 @@ export default function Hooman() {
     const [step, setStep] = useState(0);
     const [isPaused, setIsPaused] = useState(false);
     const [nowPlaying, setNowPlaying] = useState<NowPlaying | null>(null);
+    const [liveGame, setLiveGame] = useState<string | null>(null);
 
-    const modeCount = getModes(null, 0).length;
-    const modes = getModes(nowPlaying, Math.floor(step / modeCount));
+    const modeCount = getModes(null, null, 0).length;
+    const modes = getModes(nowPlaying, liveGame, Math.floor(step / modeCount));
     const current = step % modeCount;
     const mode = modes[current];
 
     useEffect(() => {
-        const getNowPlaying = async () => {
+        const refresh = async () => {
             try {
-                const res = await fetch('/api/now-playing');
-                if (res.ok) setNowPlaying(await res.json());
+                const [music, gaming] = await Promise.all([fetch('/api/now-playing'), fetch('/api/now-gaming')]);
+                if (music.ok) setNowPlaying(await music.json());
+                if (gaming.ok) setLiveGame((await gaming.json()).game);
             } catch (error) {
-                console.error("Something went wrong while fetching now playing!", error);
+                console.error("Something went wrong while fetching what's playing!", error);
             }
         };
 
-        getNowPlaying();
-        const interval = setInterval(getNowPlaying, NOW_PLAYING_REFRESH_MS);
+        refresh();
+        const interval = setInterval(refresh, NOW_PLAYING_REFRESH_MS);
         return () => clearInterval(interval);
     }, []);
 

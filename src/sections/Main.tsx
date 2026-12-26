@@ -17,7 +17,7 @@ import { FireIcon } from '@/components/shared/icons/fire';
 import { RocketIcon } from '@/components/shared/icons/rocket';
 import { PenIcon } from '@/components/shared/icons/pen';
 import { CakeIcon } from '@/components/shared/icons/cake';
-import { PersonSpeakIcon } from '@/components/shared/icons/person-speak';
+import { DishIcon } from '@/components/shared/icons/dish';
 import { BellIcon, CandleIcon, DiyaIcon, FireworkIcon, GiftIcon, GlassIcon, MugIcon, PotIcon, SnowflakeIcon, SnowmanIcon, SunIcon, TreeIcon } from '@/components/shared/icons/seasonal';
 import { Season } from '@/lib/season';
 import { useSeason } from '@/lib/useSeason';
@@ -58,7 +58,7 @@ export default function Main() {
           <Card title="Resume" child={<Resume />} icon={pickIcon(season, <FireIcon />, { christmas: <CandleIcon />, diwali: <DiyaIcon /> })} />
         </div>
         <div className="social-section">
-          <Card title="Socials" child={<Social />} icon={pickIcon(season, <PersonSpeakIcon />, { christmas: <BellIcon /> })} />
+          <Card title="Socials" child={<Social />} icon={pickIcon(season, <DishIcon />, { christmas: <BellIcon /> })} />
         </div>
       </div>
       <div className="contact-section">

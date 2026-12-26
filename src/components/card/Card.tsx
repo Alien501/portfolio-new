@@ -1,6 +1,6 @@
 'use client'
 
-import { PersonSpeakIcon } from '../shared/icons/person-speak'
+import { DishIcon } from '../shared/icons/dish'
 import './Card.css'
 
 interface CardProps {
@@ -10,7 +10,7 @@ interface CardProps {
     fill?: boolean
 }
 
-export default function Card({title, child, icon=<PersonSpeakIcon />, fill=false}: CardProps) {
+export default function Card({title, child, icon=<DishIcon />, fill=false}: CardProps) {
     const onMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
         const rect = e.currentTarget.getBoundingClientRect();
         e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);

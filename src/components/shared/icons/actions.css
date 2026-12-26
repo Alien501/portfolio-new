@@ -1,0 +1,309 @@
+/* What each icon does, going by what it is. Card icons act while their card is hovered;
+   the flames and steam idle on their own. Origins are in the icons' own 24x24 grid. */
+
+/* Only visible while its icon is moving */
+.icon-extra {
+    opacity: 0;
+}
+
+.icon-flame {
+    transform-origin: 12px 8.3px;
+    animation: iconFlicker 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes iconFlicker {
+    0% { transform: scale(1) skewX(0deg); }
+    40% { transform: scale(.94, 1.06) skewX(-4deg); }
+    100% { transform: scale(1.08, .92) skewX(4deg); }
+}
+
+/* Candle: burns down from the top, goes out, and is replaced */
+.icon-candle-wax { transform-origin: 12px 21px; }
+.card:hover .icon-candle-wax { animation: iconCandleBurn 5s linear infinite; }
+.card:hover .icon-candle-top { animation: iconCandleSink 5s linear infinite; }
+
+@keyframes iconCandleBurn {
+    0% { transform: scaleY(1); }
+    80%, 90% { transform: scaleY(.35); }
+    100% { transform: scaleY(1); }
+}
+
+@keyframes iconCandleSink {
+    0% { transform: translateY(0); opacity: 1; }
+    76% { opacity: 1; }
+    80% { transform: translateY(6.5px); opacity: 1; }
+    85%, 90% { transform: translateY(6.5px); opacity: 0; }
+    91% { transform: translateY(6px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Gift: the lid tips open, something sparkles, the lid drops shut */
+.icon-gift-lid { transform-origin: 21px 11.5px; }
+.card:hover .icon-gift-lid { animation: iconGiftLid 2.4s ease-in-out infinite; }
+.card:hover .icon-gift-surprise { animation: iconGiftSurprise 2.4s ease-out infinite; }
+
+@keyframes iconGiftLid {
+    0%, 8%, 80%, 100% { transform: rotate(0deg); }
+    4% { transform: rotate(-3deg); }
+    30%, 60% { transform: translateY(-2px) rotate(24deg); }
+    86% { transform: rotate(3deg); }
+}
+
+@keyframes iconGiftSurprise {
+    0%, 22% { opacity: 0; transform: translateY(3px); }
+    36%, 52% { opacity: 1; transform: translateY(-1px); }
+    66%, 100% { opacity: 0; transform: translateY(-3px); }
+}
+
+/* Bell: swings from its loop with the clapper lagging behind */
+.icon-bell { transform-origin: 12px 3px; }
+.icon-bell-clapper { transform-origin: 12px 3px; }
+.card:hover .icon-bell { animation: iconBellRing 1.4s ease-in-out infinite; }
+.card:hover .icon-bell-clapper { animation: iconBellRing 1.4s ease-in-out .09s infinite; }
+
+@keyframes iconBellRing {
+    0%, 100% { transform: rotate(0deg); }
+    12% { transform: rotate(16deg); }
+    30% { transform: rotate(-14deg); }
+    48% { transform: rotate(10deg); }
+    64% { transform: rotate(-6deg); }
+    80% { transform: rotate(3deg); }
+}
+
+/* Tree: sways from the trunk while its lights take turns */
+.icon-tree { transform-origin: 12px 20px; }
+.icon-tree-light { stroke-width: 2.2; }
+.card:hover .icon-tree { animation: iconTreeSway 2s ease-in-out infinite; }
+.card:hover .icon-tree-light { animation: iconTwinkle .8s step-end infinite; }
+.card:hover .icon-tree-light-late { animation-delay: -.4s; }
+
+@keyframes iconTreeSway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+}
+
+@keyframes iconTwinkle {
+    0% { opacity: 1; }
+    50% { opacity: .1; }
+}
+
+/* Snowflake: drifts down, turning */
+.icon-snowflake { transform-origin: 12px 12px; }
+.card:hover .icon-snowflake { animation: iconSnowflakeFall 3s ease-in-out infinite; }
+
+@keyframes iconSnowflakeFall {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    25% { transform: translate(2px, 4px) rotate(60deg); opacity: 1; }
+    45% { transform: translate(-2px, 11px) rotate(120deg); opacity: 0; }
+    46% { transform: translate(1px, -11px) rotate(150deg); opacity: 0; }
+    75% { transform: translate(-1px, -4px) rotate(240deg); opacity: 1; }
+    100% { transform: translate(0, 0) rotate(300deg); opacity: 1; }
+}
+
+/* Snowman: tilts its head and waves */
+.icon-snowman-head { transform-origin: 12px 10.7px; }
+.icon-snowman-arm { transform-origin: 17.1px 14.5px; }
+.card:hover .icon-snowman-head { animation: iconSnowmanTilt 1.8s ease-in-out infinite; }
+.card:hover .icon-snowman-arm { animation: iconSnowmanWave .6s ease-in-out infinite alternate; }
+
+@keyframes iconSnowmanTilt {
+    0%, 100% { transform: rotate(-7deg); }
+    50% { transform: rotate(7deg); }
+}
+
+@keyframes iconSnowmanWave {
+    from { transform: rotate(10deg); }
+    to { transform: rotate(-40deg); }
+}
+
+/* Mug: steam always rises, faster when someone is near */
+.icon-steam { animation: iconSteam 2.8s ease-in-out infinite; }
+.icon-steam-late { animation-delay: -1.4s; }
+.card:hover .icon-steam { animation-duration: 1.4s; }
+
+@keyframes iconSteam {
+    0% { opacity: 0; transform: translateY(2.5px); }
+    45% { opacity: 1; transform: translateY(0) skewX(6deg); }
+    100% { opacity: 0; transform: translateY(-3px) skewX(-6deg); }
+}
+
+/* Firework: the trail climbs, then it bursts */
+.icon-firework-burst { transform-origin: 12px 9.5px; }
+.card:hover .icon-firework-trail { animation: iconFireworkClimb 1.8s ease-out infinite; }
+.card:hover .icon-firework-burst { animation: iconFireworkBurst 1.8s ease-out infinite; }
+
+@keyframes iconFireworkClimb {
+    0% { opacity: 1; transform: translateY(0); }
+    30% { opacity: 1; transform: translateY(-9px); }
+    34%, 90% { opacity: 0; transform: translateY(-9px); }
+    91% { opacity: 0; transform: translateY(0); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes iconFireworkBurst {
+    0%, 30% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1.15); }
+    75% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.25); }
+}
+
+/* Glass: leans in for a toast, and it fizzes */
+.icon-glass { transform-origin: 12px 21px; }
+.card:hover .icon-glass { animation: iconGlassToast 1.8s ease-in-out infinite; }
+.card:hover .icon-bubble { animation: iconBubble 1.1s ease-in infinite; }
+.card:hover .icon-bubble-late { animation-delay: -.55s; }
+
+@keyframes iconGlassToast {
+    0%, 60%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(16deg); }
+    32% { transform: rotate(11deg); }
+    40% { transform: rotate(16deg); }
+}
+
+@keyframes iconBubble {
+    0% { opacity: 0; transform: translateY(1px); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-5.5px); }
+}
+
+/* Diya: the flame stretches tall */
+.card:hover .icon-flame-tall { animation: iconDiyaGlow 1s ease-in-out infinite alternate; }
+
+@keyframes iconDiyaGlow {
+    0% { transform: scale(1) skewX(-5deg); }
+    50% { transform: scale(.92, 1.22) skewX(3deg); }
+    100% { transform: scale(1.08, 1.08) skewX(6deg); }
+}
+
+/* Pot: boils over, which is the whole point of pongal */
+.icon-pot-foam { transform-origin: 12px 8.5px; }
+.icon-pot-drip { stroke-dasharray: 5; stroke-dashoffset: 5; }
+.card:hover .icon-pot-foam { animation: iconPotFoam 2.4s ease-in-out infinite; }
+.card:hover .icon-pot-drip { animation: iconPotDrip 2.4s ease-in infinite; }
+.card:hover .icon-pot-drip-late { animation-delay: .25s; }
+
+@keyframes iconPotFoam {
+    0%, 100% { transform: scale(1, .55); }
+    40%, 65% { transform: scale(1.2, 1.25); }
+}
+
+@keyframes iconPotDrip {
+    0%, 35% { stroke-dashoffset: 5; opacity: 0; }
+    40% { opacity: 1; }
+    70%, 85% { stroke-dashoffset: 0; opacity: 1; }
+    100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+/* Sun: its rays turn around a still centre */
+.icon-sun-rays { transform-origin: 12px 12px; }
+.card:hover .icon-sun-rays { animation: iconSpin 6s linear infinite; }
+
+@keyframes iconSpin {
+    to { transform: rotate(360deg); }
+}
+
+/* Pen: writes a line, lifts, and starts again */
+.icon-pen-ink { stroke-dasharray: 14; stroke-dashoffset: 14; }
+.card:hover .icon-pen { animation: iconPenWrite 2s ease-in-out infinite; }
+.card:hover .icon-pen-ink { animation: iconPenInk 2s ease-in-out infinite; }
+
+@keyframes iconPenWrite {
+    0% { transform: translate(0, 0); }
+    12% { transform: translate(2px, -1.5px); }
+    24% { transform: translate(4px, 0); }
+    36% { transform: translate(7px, -1.5px); }
+    50% { transform: translate(10px, 0); }
+    70% { transform: translate(6px, -4px); }
+    85%, 100% { transform: translate(0, 0); }
+}
+
+@keyframes iconPenInk {
+    0% { stroke-dashoffset: 14; opacity: 1; }
+    50%, 75% { stroke-dashoffset: 0; opacity: 1; }
+    100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+/* The Hooman card's big icons act the whole time they are on screen */
+.icon-bolt { animation: iconBoltStrike 2.6s linear infinite; }
+
+@keyframes iconBoltStrike {
+    0%, 100% { opacity: 1; transform: translateY(0); }
+    60% { opacity: 1; transform: translateY(0); }
+    64% { opacity: .15; transform: translateY(-1px); }
+    68% { opacity: 1; transform: translateY(1px); }
+    72% { opacity: .3; }
+    76% { opacity: 1; transform: translateY(0); }
+}
+
+.icon-headphones { transform-origin: 12px 20px; animation: iconHeadBob 1.1s ease-in-out infinite; }
+.icon-beat { animation: iconBeat 1.1s ease-out infinite; }
+
+@keyframes iconHeadBob {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(1px) rotate(3deg); }
+}
+
+@keyframes iconBeat {
+    0% { opacity: 1; }
+    70%, 100% { opacity: 0; }
+}
+
+.icon-dpad { transform-origin: 8.5px 10.75px; animation: iconDpad 1.6s ease-in-out infinite; }
+.icon-button { animation: iconTwinkle .5s step-end infinite; }
+.icon-button-late { animation-delay: -.25s; }
+.icon-gamepad { transform-origin: 12px 12px; animation: iconGamepadTilt 1.6s ease-in-out infinite; }
+
+@keyframes iconDpad {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-.5px); }
+    75% { transform: translateX(.5px); }
+}
+
+@keyframes iconGamepadTilt {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+}
+
+.icon-typed { stroke-dasharray: 4.5; animation: iconTyped 2s steps(4) infinite; }
+
+@keyframes iconTyped {
+    0%, 10% { stroke-dashoffset: 4.5; }
+    60%, 100% { stroke-dashoffset: 0; }
+}
+
+.icon-planet { transform-origin: 12px 12px; animation: iconPlanetTilt 5s ease-in-out infinite; }
+.icon-orbit-star { animation: iconTwinkleSoft 1.6s ease-in-out infinite; }
+.icon-orbit-star-late { animation-delay: -.8s; }
+
+@keyframes iconPlanetTilt {
+    0%, 100% { transform: rotate(-7deg); }
+    50% { transform: rotate(9deg); }
+}
+
+@keyframes iconTwinkleSoft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .1; }
+}
+
+.icon-moon { transform-origin: 12px 12px; animation: iconMoonRock 4s ease-in-out infinite; }
+.icon-zzz { animation: iconZzz 2.6s ease-out infinite; }
+.icon-zzz-late { animation-delay: -1.3s; }
+
+@keyframes iconMoonRock {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: rotate(6deg); }
+}
+
+@keyframes iconZzz {
+    0% { opacity: 0; transform: translate(-1px, 2px); }
+    40% { opacity: 1; }
+    100% { opacity: 0; transform: translate(1.5px, -3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .seasonal-icon,
+    .seasonal-icon *,
+    .duotone-icon * {
+        animation: none !important;
+    }
+}

@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import { alienReact, AlienReaction, launchSpaceMode, SPACE_EVENT } from '@/lib/alien';
 import { SeasonPreview, toggleSeasonPreview } from '@/lib/season';
+import { requestVisualMode, VISUAL_MODES } from '@/lib/visualMode';
+import { openSecrets, SecretId, unlockSecret } from '@/lib/secrets';
 import './EasterEggs.css';
 
 type ShootingStar = {
@@ -17,7 +19,7 @@ const IDLE_MS = 30000;
 const SPACE_MODE_MS = 6500;
 const SHOOTING_STAR_COUNT = 12;
 
-const SECRET_WORDS: Record<string, AlienReaction> = {
+const SECRET_WORDS: Partial<Record<SecretId, AlienReaction>> = {
     rdr2: { prop: 'hat', line: "my hooman always has a plan. it's always one more mission." },
     gta: { prop: 'stars', line: 'five stars. my hooman swears it was an accident.' },
     music: { prop: 'notes', line: "my hooman's headphones are basically an organ now." },
@@ -64,7 +66,9 @@ const greetDevTools = () => {
         "  type  space   (or click a star near the name)\n" +
         "  type  sleep   (or just leave me alone for 30 seconds)\n" +
         "  type  winter / xmas / newyear / pongal / diwali / bday   (again to undo)\n" +
-        "  click me 10 times, fast\n\n" +
+        "  type  cartoon / pixel / ascii   (or click the big name 3, 5 or 8 times, fast)\n" +
+        "  click me 10 times, fast\n" +
+        "  type  secrets   to see what you've found\n\n" +
         "- 501",
         'color:#9ca3a8;font-size:12px;line-height:1.6;'
     );
@@ -84,6 +88,7 @@ export default function EasterEggs() {
 
         const fallAsleep = (line?: string) => {
             isSleeping = true;
+            unlockSecret('sleep');
             alienReact({ sleeping: true, prop: 'zzz', line });
         };
 
@@ -101,6 +106,7 @@ export default function EasterEggs() {
         };
 
         const onSpaceMode = async () => {
+            unlockSecret('space');
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 setShootingStars(
                     Array.from({ length: SHOOTING_STAR_COUNT }, (_, i) => ({
@@ -135,6 +141,19 @@ export default function EasterEggs() {
 
             typed = (typed + e.key.toLowerCase()).slice(-LONGEST_WORD);
 
+            const visualMode = VISUAL_MODES.find(name => typed.endsWith(name));
+            if (visualMode) {
+                typed = '';
+                requestVisualMode(visualMode);
+                return;
+            }
+
+            if (typed.endsWith('secrets')) {
+                typed = '';
+                openSecrets();
+                return;
+            }
+
             if (typed.endsWith('space')) {
                 typed = '';
                 launchSpaceMode();
@@ -151,6 +170,7 @@ export default function EasterEggs() {
                 typed = '';
                 alienReact({ line: JOKES[jokeIndex % JOKES.length], duration: 5000 });
                 jokeIndex += 1;
+                unlockSecret('joke');
                 return;
             }
 
@@ -158,14 +178,16 @@ export default function EasterEggs() {
             if (preview) {
                 typed = '';
                 const isOn = toggleSeasonPreview(preview);
+                unlockSecret('season');
                 alienReact({ line: isOn ? SEASON_PREVIEWS[preview] : 'back to the regular void.', duration: 5000 });
                 return;
             }
 
-            const word = Object.keys(SECRET_WORDS).find(secret => typed.endsWith(secret));
+            const word = (Object.keys(SECRET_WORDS) as SecretId[]).find(secret => typed.endsWith(secret));
             if (word) {
                 typed = '';
                 alienReact({ duration: 5000, ...SECRET_WORDS[word] });
+                unlockSecret(word);
             }
         };
 

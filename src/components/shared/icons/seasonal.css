@@ -4,25 +4,7 @@
     animation: seasonalIconIn .5s cubic-bezier(.34, 1.56, .64, 1);
 }
 
-.seasonal-flame {
-    transform-box: fill-box;
-    transform-origin: center bottom;
-    animation: seasonalFlicker 1.2s ease-in-out infinite alternate;
-}
-
 @keyframes seasonalIconIn {
     from { opacity: 0; transform: scale(.4) rotate(-30deg); }
     to { opacity: 1; transform: scale(1) rotate(0deg); }
-}
-
-@keyframes seasonalFlicker {
-    from { transform: scale(1) skewX(0deg); }
-    to { transform: scale(1.08, .92) skewX(4deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .seasonal-icon,
-    .seasonal-flame {
-        animation: none;
-    }
 }

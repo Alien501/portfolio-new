@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getPresence } from "@/lib/lanyard";
 
 type NowPlaying = {
   isPlaying: boolean;
@@ -19,26 +20,17 @@ type LastFmTrack = {
   "@attr"?: { nowplaying?: string };
 };
 
-const LANYARD_API = "https://api.lanyard.rest/v1/users";
 const LISTENBRAINZ_API = "https://api.listenbrainz.org/1/user";
 const LASTFM_API = "https://ws.audioscrobbler.com/2.0/";
 const CACHE_SECONDS = 10;
 
-// Lanyard mirrors a Discord profile's live status, including the Spotify track showing on it.
-// It only knows what is playing this second, so there is no "last played" to fall back on.
 const getFromLanyard = async (discordId: string): Promise<NowPlaying> => {
-  const res = await fetch(`${LANYARD_API}/${encodeURIComponent(discordId)}`, {
-    next: { revalidate: CACHE_SECONDS },
-  });
-
-  if (!res.ok) throw new Error(`Lanyard responded with ${res.status}`);
-
-  const { data } = await res.json();
+  const { listening_to_spotify, spotify } = await getPresence(discordId);
 
   return {
-    isPlaying: Boolean(data?.listening_to_spotify && data?.spotify?.song),
-    title: data?.spotify?.song,
-    artist: data?.spotify?.artist ?? "",
+    isPlaying: Boolean(listening_to_spotify && spotify?.song),
+    title: spotify?.song,
+    artist: spotify?.artist ?? "",
   };
 };
 

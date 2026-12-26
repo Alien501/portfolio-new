@@ -102,20 +102,3 @@
 .card-title-icon {
     display: inline-flex;
 }
-
-.card-container:hover .card-title-icon {
-    animation: iconBoop .6s cubic-bezier(.34, 1.56, .64, 1);
-}
-
-@keyframes iconBoop {
-    0% { transform: scale(1) rotate(0deg); }
-    40% { transform: scale(1.25) rotate(-10deg); }
-    70% { transform: scale(.95) rotate(6deg); }
-    100% { transform: scale(1) rotate(0deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .card-container:hover .card-title-icon {
-        animation: none;
-    }
-}

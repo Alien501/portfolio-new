@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Caveat, Geist, Geist_Mono, Outfit } from "next/font/google";
+import { Bangers, Bricolage_Grotesque, Caveat, Comic_Neue, Geist, Geist_Mono, Outfit, Press_Start_2P, Silkscreen, VT323 } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react"
 
@@ -28,6 +28,42 @@ const hand = Caveat({
   variable: "--font-caveat",
   subsets: ["latin"],
   weight: ["600"],
+});
+
+// Only used in pixel and cartoon mode, so they are not downloaded until then
+const pixelDisplay = Press_Start_2P({
+  variable: "--font-pixel-display",
+  subsets: ["latin"],
+  weight: "400",
+  preload: false,
+});
+
+const pixelUi = Silkscreen({
+  variable: "--font-pixel-ui",
+  subsets: ["latin"],
+  weight: "400",
+  preload: false,
+});
+
+const pixelHand = VT323({
+  variable: "--font-pixel-hand",
+  subsets: ["latin"],
+  weight: "400",
+  preload: false,
+});
+
+const cartoonDisplay = Bangers({
+  variable: "--font-cartoon-display",
+  subsets: ["latin"],
+  weight: "400",
+  preload: false,
+});
+
+const cartoonUi = Comic_Neue({
+  variable: "--font-cartoon-ui",
+  subsets: ["latin"],
+  weight: "700",
+  preload: false,
 });
 
 const title = "Vignesh | Alien501";
@@ -60,7 +96,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${display.variable} ${ui.variable} ${hand.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${display.variable} ${ui.variable} ${hand.variable} ${pixelDisplay.variable} ${pixelUi.variable} ${pixelHand.variable} ${cartoonDisplay.variable} ${cartoonUi.variable} antialiased`}
       >
         {children}
         <Analytics />

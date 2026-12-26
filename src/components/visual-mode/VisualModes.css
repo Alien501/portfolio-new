@@ -1,0 +1,46 @@
+.mode-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    pointer-events: none;
+}
+
+/* Two drawings of the same eyes, swapped to blink */
+.eyes-open {
+    animation: eyesOpenBlink 4.5s step-end infinite;
+}
+
+.eyes-shut {
+    opacity: 0;
+    animation: eyesShutBlink 4.5s step-end infinite;
+}
+
+.mascot-sleeping .eyes-open {
+    animation: none;
+    opacity: 0;
+}
+
+.mascot-sleeping .eyes-shut {
+    animation: none;
+    opacity: 1;
+}
+
+@keyframes eyesOpenBlink {
+    0% { opacity: 1; }
+    94% { opacity: 0; }
+    98% { opacity: 1; }
+}
+
+@keyframes eyesShutBlink {
+    0% { opacity: 0; }
+    94% { opacity: 1; }
+    98% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eyes-open,
+    .eyes-shut {
+        animation: none;
+    }
+}

@@ -5,6 +5,12 @@ import { ALIEN_EVENT, AlienProp, AlienReaction, startStarCatch } from '@/lib/ali
 import { loadVisitorInfo, VisitorInfo } from '@/lib/visitors';
 import { Season } from '@/lib/season';
 import { useSeason } from '@/lib/useSeason';
+import AsciiAlien from '@/components/ascii/AsciiAlien';
+import CartoonAlien from '@/components/cartoon/CartoonAlien';
+import PixelAlien from '@/components/pixel/PixelAlien';
+import { useVisualMode } from '@/lib/visualMode';
+import { SECRETS, unlockSecret, useFoundSecrets } from '@/lib/secrets';
+import MascotHat from './MascotHat';
 import './Mascot.css';
 
 const LINES = [
@@ -16,6 +22,7 @@ const LINES = [
     "my hooman's sleep schedule is healthy. just in another timezone.",
     "my hooman isn't ignoring you. the battery is at 2%.",
     'psst. try typing joke. or rdr2. or space.',
+    'knock on the big name. 3, 5 or 8 times. quickly.',
 ];
 
 const WINTER_LINES = ['it is cold. my hooman calls it hoodie season.'];
@@ -60,7 +67,7 @@ const getVisitorLines = (visitors: VisitorInfo | null) => {
 }
 
 // Seasonal lines go right after the introduction, so they turn up within a click or two
-const getLines = (season: Season, visitors: VisitorInfo | null) => [
+const getLines = (season: Season, visitors: VisitorInfo | null, secretCount: number) => [
     LINES[0],
     ...(season.birthday ? BIRTHDAY_LINES : []),
     ...(season.diwali ? DIWALI_LINES : []),
@@ -69,6 +76,7 @@ const getLines = (season: Season, visitors: VisitorInfo | null) => [
     ...(season.christmas ? CHRISTMAS_LINES : []),
     ...(season.winter ? WINTER_LINES : []),
     ...getVisitorLines(visitors),
+    ...(secretCount ? [`${secretCount} of ${SECRETS.length} secrets found. not that i am counting.`] : []),
     ...LINES.slice(1),
 ];
 
@@ -80,6 +88,8 @@ const PROP_TEXT: Partial<Record<AlienProp, string>> = {
 
 const DEFAULT_TALK_MS = 2600;
 
+const MODE_ALIENS = { cartoon: CartoonAlien, pixel: PixelAlien, ascii: AsciiAlien };
+
 export default function Mascot() {
     const mascotRef = useRef<HTMLButtonElement | null>(null);
     const talkTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -88,6 +98,8 @@ export default function Mascot() {
     const lineIndexRef = useRef(0);
     const linesRef = useRef(LINES);
     const season = useSeason();
+    const visualMode = useVisualMode();
+    const secretCount = useFoundSecrets().length;
 
     const clickTimesRef = useRef<number[]>([]);
     const [visitors, setVisitors] = useState<VisitorInfo | null>(null);
@@ -97,8 +109,8 @@ export default function Mascot() {
     }, []);
 
     useEffect(() => {
-        linesRef.current = getLines(season, visitors);
-    }, [season, visitors]);
+        linesRef.current = getLines(season, visitors, secretCount);
+    }, [season, visitors, secretCount]);
 
     const [line, setLine] = useState(LINES[0]);
     const [prop, setProp] = useState<AlienProp | null>(null);
@@ -161,6 +173,7 @@ export default function Mascot() {
                 setLine('fine. catch the stars. ten seconds.');
                 talk(DEFAULT_TALK_MS);
                 startStarCatch();
+                unlockSecret('game');
                 return;
             }
 
@@ -185,6 +198,13 @@ export default function Mascot() {
     }, []);
 
     const propText = prop ? PROP_TEXT[prop] : undefined;
+    const hat = prop === 'hat' ? 'cowboy' : season.birthday ? 'party' : season.pongal ? 'pot' : season.christmas ? 'santa' : null;
+
+    const SpecialAlien = visualMode && MODE_ALIENS[visualMode];
+
+    const onHopEnd = (e: React.AnimationEvent) => {
+        if (e.animationName === 'mascotHop') setIsHopping(false);
+    }
 
     return (
         <button
@@ -196,6 +216,9 @@ export default function Mascot() {
             <span className="mascot-bubble font-hand">{line}</span>
             {propText && <span className={`mascot-prop mascot-prop-${prop}`} aria-hidden="true">{propText}</span>}
             <span className="mascot-body">
+                {SpecialAlien ? (
+                    <SpecialAlien hat={hat} className={isHopping ? 'mascot-hop' : ''} onAnimationEnd={onHopEnd} />
+                ) : (
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="44"
@@ -203,9 +226,7 @@ export default function Mascot() {
                     viewBox="0 0 64 64"
                     overflow="visible"
                     className={isHopping ? 'mascot-hop' : ''}
-                    onAnimationEnd={(e) => {
-                        if (e.animationName === 'mascotHop') setIsHopping(false);
-                    }}
+                    onAnimationEnd={onHopEnd}
                 >
                     <defs>
                         <linearGradient id="mascotGradient" x1="0%" y1="100%" x2="0%" y2="0%">
@@ -228,34 +249,9 @@ export default function Mascot() {
                     <ellipse cx="14.5" cy="41" rx="3.5" ry="2" fill="#ffffff" opacity=".35" />
                     <ellipse cx="49.5" cy="41" rx="3.5" ry="2" fill="#ffffff" opacity=".35" />
                     <path d="M28 47q4 3.5 8 0" fill="none" stroke="#05060f" strokeWidth="2" strokeLinecap="round" />
-                    {season.birthday && prop !== 'hat' && (
-                        <g className="mascot-hat" strokeLinejoin="round">
-                            <path d="M32 -18L20 7h24z" fill="#0b0c10" stroke="var(--color-primary-dark)" strokeWidth="1.5" />
-                            <path d="M26.5 -6.5l8.5 4M23.5 0l14.5 5" fill="none" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" />
-                            <circle cx="32" cy="-19" r="3.5" fill="#ffffff" />
-                        </g>
-                    )}
-                    {season.pongal && !season.birthday && prop !== 'hat' && (
-                        <g className="mascot-hat" strokeLinejoin="round">
-                            <ellipse cx="32" cy="-1" rx="14" ry="9" fill="#0b0c10" stroke="var(--color-primary-dark)" strokeWidth="1.5" />
-                            <rect x="22" y="-12" width="20" height="4" rx="2" fill="#0b0c10" stroke="var(--color-primary-dark)" strokeWidth="1.5" />
-                            <path d="M24 -12c0-5 4-5 4-2 0-5 6-5 6-1 0-4 6-3 6 3z" fill="#ffffff" />
-                        </g>
-                    )}
-                    {season.christmas && !season.birthday && prop !== 'hat' && (
-                        <g className="mascot-hat" strokeLinejoin="round">
-                            <path d="M14 6Q22 -20 53 -13Q44 -6 50 6Z" fill="#0b0c10" stroke="var(--color-primary-dark)" strokeWidth="1.5" />
-                            <rect x="10" y="3" width="44" height="9" rx="4.5" fill="#ffffff" />
-                            <circle cx="54" cy="-13" r="5" fill="#ffffff" />
-                        </g>
-                    )}
-                    {prop === 'hat' && (
-                        <g className="mascot-hat" stroke="var(--color-primary-dark)" strokeWidth="1.5" fill="#0b0c10" strokeLinejoin="round">
-                            <path d="M19 9C19 -6 26 -9 32 -5C38 -9 45 -6 45 9Z" />
-                            <path d="M4 10Q32 20 60 10Q58 4 50 7Q32 12 14 7Q6 4 4 10Z" />
-                        </g>
-                    )}
+                    {hat && <MascotHat hat={hat} />}
                 </svg>
+                )}
             </span>
         </button>
     );
